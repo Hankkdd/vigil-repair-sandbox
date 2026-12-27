@@ -1,0 +1,6 @@
+name: repair-sandbox
+services:
+  app:
+    build: {context: ., args: {REVISION: "${REVISION:-}"}}
+    restart: unless-stopped
+    volumes: ["${DATA_DIR:?}:/data:ro"]
